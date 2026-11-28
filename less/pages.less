@@ -1,0 +1,832 @@
+// Callboard's pages and windows. Compiled on its own (js/tools/css.mjs) and loaded with the
+// board's chunk, so Flarum's LESS variables aren't here: every colour comes from Flarum 2's CSS
+// properties, or is a note colour defined below for light and dark. Link-coloured rules are
+// prefixed with html:not(#x-hi) to beat themes that recolour every link (Bespoke, Warren).
+
+.CallboardPage,
+.CallboardPostPage,
+.CallboardUserPage,
+.CallboardFormModal,
+.CallboardInterestModal,
+.CallboardFiltersModal {
+  --cb-yellow: #fff1a8;
+  --cb-green: #d4f3cb;
+  --cb-blue: #d3e9ff;
+  --cb-pink: #ffd8e1;
+  --cb-lavender: #e4dcff;
+  --cb-ink: #2b2a1f;
+  --cb-ink-muted: #5e5b48;
+  --cb-chip: rgba(255, 255, 255, 0.6);
+  --cb-shadow: 0 2px 0 rgba(0, 0, 0, 0.05), 0 6px 14px rgba(0, 0, 0, 0.11);
+}
+
+[data-theme^='dark'] {
+  .CallboardPage,
+  .CallboardPostPage,
+  .CallboardUserPage,
+  .CallboardFormModal,
+  .CallboardInterestModal,
+  .CallboardFiltersModal {
+    --cb-yellow: #3b3618;
+    --cb-green: #1c3824;
+    --cb-blue: #17324b;
+    --cb-pink: #43222d;
+    --cb-lavender: #2c2550;
+    --cb-ink: #eee9d2;
+    --cb-ink-muted: #b8b29a;
+    --cb-chip: rgba(255, 255, 255, 0.1);
+    --cb-shadow: 0 2px 0 rgba(0, 0, 0, 0.25), 0 6px 14px rgba(0, 0, 0, 0.4);
+  }
+}
+
+.CallboardNote--yellow {
+  --cb-note: var(--cb-yellow);
+}
+.CallboardNote--green {
+  --cb-note: var(--cb-green);
+}
+.CallboardNote--blue {
+  --cb-note: var(--cb-blue);
+}
+.CallboardNote--pink {
+  --cb-note: var(--cb-pink);
+}
+.CallboardNote--lavender {
+  --cb-note: var(--cb-lavender);
+}
+
+// ---------- Hero and toolbar ----------
+
+// The pin takes the title's colour: themes paint the hero dark or light.
+.CallboardHero .Hero-title .icon {
+  color: inherit;
+}
+
+.CallboardToolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.CallboardToolbar-row,
+.CallboardToolbar-selects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+}
+
+.CallboardToolbar-search {
+  flex: 0 1 220px;
+  min-width: 0;
+}
+
+.CallboardToolbar-filtersButton {
+  display: none;
+}
+
+.CallboardToolbar-selects {
+  .CallboardSkillInput {
+    flex: 1 1 220px;
+    min-width: 0;
+  }
+
+  .Select {
+    flex: 0 0 auto;
+  }
+}
+
+.CallboardChips {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+
+.CallboardChip {
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  background: var(--control-bg);
+  color: var(--control-color);
+
+  &.active {
+    background: var(--primary-color);
+    color: var(--button-primary-color, #fff);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+  }
+}
+
+// ---------- The notes ----------
+
+.CallboardNotes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(~"min(230px, 100%)", 1fr));
+  gap: 20px;
+  padding-top: 8px;
+}
+
+html:not(#x-hi) .CallboardNote {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px 15px 13px;
+  border-radius: 4px 4px 12px 4px;
+  background: var(--cb-note);
+  color: var(--cb-ink);
+  box-shadow: var(--cb-shadow);
+  text-decoration: none;
+  transform: rotate(var(--cb-tilt, 0deg));
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+
+  // The pin.
+  &::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    margin-left: -7px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ff8a80, #c62828);
+    box-shadow: 0 2px 2px rgba(0, 0, 0, 0.3);
+  }
+
+  &:hover,
+  &:focus-visible {
+    transform: rotate(0deg) translateY(-2px);
+    color: var(--cb-ink);
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
+  }
+}
+
+.CallboardNote-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  justify-content: space-between;
+}
+
+html:not(#x-hi) .CallboardType {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cb-ink-muted);
+}
+
+html:not(#x-hi) .CallboardPay {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  white-space: nowrap;
+  color: var(--cb-ink-muted);
+}
+
+html:not(#x-hi) .CallboardNote-title {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--cb-ink);
+  overflow-wrap: anywhere;
+}
+
+.CallboardNote-summary {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--cb-ink-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.CallboardSkills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--cb-chip);
+    color: var(--cb-ink);
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  html:not(#x-hi) & a {
+    color: var(--cb-ink);
+    text-decoration: none;
+  }
+}
+
+.CallboardNote-meta,
+.CallboardNote-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 12px;
+  color: var(--cb-ink-muted);
+  min-width: 0;
+}
+
+.CallboardNote-foot {
+  margin-top: auto;
+}
+
+.CallboardNote-avatar.Avatar {
+  --size: 20px;
+  width: 20px;
+  height: 20px;
+  font-size: 10px;
+  line-height: 20px;
+}
+
+.CallboardNote-author {
+  font-weight: 700;
+  color: var(--cb-ink);
+}
+
+.CallboardNote-ends {
+  margin-left: auto;
+  font-weight: 700;
+  color: #b71c1c;
+
+  [data-theme^='dark'] & {
+    color: #ff8a80;
+  }
+}
+
+.CallboardNote-interest {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.CallboardNote-garage {
+  white-space: nowrap;
+}
+
+.CallboardState {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  color: #fff;
+  background: #616161;
+
+  &--open {
+    background: #2e7d32;
+  }
+  &--discussing {
+    background: #1565c0;
+  }
+  &--filled {
+    background: #6d4c41;
+  }
+  &--hidden {
+    background: #b71c1c;
+  }
+}
+
+.CallboardEmpty {
+  text-align: center;
+  padding: 50px 20px;
+  color: var(--muted-color);
+
+  .icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+}
+
+.CallboardMore {
+  text-align: center;
+  margin-top: 24px;
+}
+
+// ---------- Skill chips input ----------
+
+.CallboardSkillInput.FormControl {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  height: auto;
+  min-height: 36px;
+  padding: 3px 8px;
+  cursor: text;
+}
+
+.CallboardSkillInput-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  padding: 2px 4px 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--primary-color);
+  color: var(--button-primary-color, #fff);
+}
+
+.CallboardSkillInput-remove {
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  font-size: 11px;
+}
+
+.CallboardSkillInput-field {
+  flex: 1 1 80px;
+  min-width: 80px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--control-color);
+  font-size: 16px; // 16px or iOS zooms into the field
+  padding: 4px 2px;
+
+  @media (min-width: 768px) {
+    font-size: 14px;
+    padding: 2px;
+  }
+}
+
+.CallboardSkillInput-list {
+  position: absolute;
+  z-index: 10;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: 4px 0 0;
+  padding: 4px 0;
+  list-style: none;
+  border-radius: var(--border-radius, 4px);
+  background: var(--body-bg);
+  color: var(--text-color);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+
+  li {
+    padding: 8px 12px;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--control-bg);
+    }
+  }
+}
+
+// ---------- Post page ----------
+
+.CallboardPostPage {
+  padding-top: 18px;
+  padding-bottom: 40px;
+}
+
+html:not(#x-hi) .CallboardPostPage-back a {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-weight: 600;
+  color: var(--muted-color);
+}
+
+.CallboardPostPage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 28px;
+  align-items: start;
+}
+
+.CallboardPostPage-note .CallboardNote-top {
+  justify-content: flex-start;
+
+  .CallboardState {
+    margin-left: auto;
+  }
+}
+
+.CallboardBox .Select {
+  width: 100%;
+
+  .Select-input {
+    width: 100%;
+  }
+}
+
+.CallboardPostPage-note {
+  padding: 22px 24px;
+  border-radius: 6px 6px 16px 6px;
+  background: var(--cb-note);
+  color: var(--cb-ink);
+  box-shadow: var(--cb-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+html:not(#x-hi) .CallboardPostPage-title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--cb-ink);
+  overflow-wrap: anywhere;
+}
+
+.CallboardPostPage-summary {
+  margin: 0;
+  font-size: 15px;
+  color: var(--cb-ink);
+  overflow-wrap: anywhere;
+}
+
+html:not(#x-hi) .CallboardPostPage-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--cb-ink);
+
+  .Avatar {
+    --size: 24px;
+    width: 24px;
+    height: 24px;
+    font-size: 11px;
+    line-height: 24px;
+  }
+}
+
+.CallboardPostPage-details {
+  margin: 18px 2px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-color);
+  overflow-wrap: anywhere;
+
+  p {
+    margin: 0 0 12px;
+  }
+}
+
+html:not(#x-hi) .CallboardLinkCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 13px 15px;
+  border-radius: 8px;
+  border: 1px solid var(--control-bg);
+  background: var(--body-bg);
+  color: var(--text-color);
+  text-decoration: none;
+
+  > .icon {
+    color: var(--muted-color);
+  }
+
+  &:hover {
+    background: var(--control-bg);
+  }
+}
+
+.CallboardLinkCard-text {
+  flex: 1;
+  min-width: 0;
+
+  strong,
+  small {
+    display: block;
+  }
+
+  small {
+    color: var(--muted-color);
+  }
+}
+
+.CallboardBox {
+  margin-bottom: 14px;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid var(--control-bg);
+  background: var(--body-bg);
+  color: var(--text-color);
+
+  .Form-group:last-child {
+    margin-bottom: 0;
+  }
+}
+
+html:not(#x-hi) .CallboardBox-title {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted-color);
+}
+
+.CallboardBox-count {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted-color);
+}
+
+.CallboardBox-empty {
+  margin: 0;
+  color: var(--muted-color);
+  font-size: 13px;
+}
+
+.CallboardBox-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.CallboardMine {
+  margin: 0 0 8px;
+  font-weight: 600;
+
+  &--accepted {
+    color: #2e7d32;
+
+    [data-theme^='dark'] & {
+      color: #81c784;
+    }
+  }
+}
+
+.CallboardSteps {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  .Button--link {
+    padding-left: 0;
+    padding-right: 0;
+    text-align: left;
+    white-space: normal;
+  }
+}
+
+.CallboardRequests {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.CallboardRequest {
+  display: flex;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--control-bg);
+
+  &:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  &--declined {
+    opacity: 0.6;
+  }
+
+  .Avatar {
+    --size: 32px;
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+    line-height: 32px;
+  }
+}
+
+.CallboardRequest-body {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.CallboardRequest-skill,
+.CallboardRequest-status {
+  color: var(--muted-color);
+}
+
+.CallboardRequest-message {
+  margin: 4px 0 0;
+  color: var(--text-color);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.CallboardRequest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.CallboardPrivate {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--muted-color);
+}
+
+// ---------- Profile ----------
+
+.CallboardUserPage-add {
+  margin-bottom: 16px;
+}
+
+html:not(#x-hi) .CallboardUserPage-heading {
+  margin: 8px 0 14px;
+  font-size: 15px;
+  color: var(--muted-color);
+}
+
+.CallboardUserPage-section + .CallboardUserPage-section {
+  margin-top: 30px;
+}
+
+// ---------- Windows ----------
+
+.CallboardFormModal-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.CallboardFormModal .Form-group > label {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+}
+
+.CallboardFormModal-count {
+  margin-left: auto;
+  font-weight: 400;
+  color: var(--muted-color);
+}
+
+.CallboardFormModal .Select,
+.CallboardFormModal .Select-input,
+.CallboardInterestModal .Select,
+.CallboardInterestModal .Select-input,
+.CallboardGarageModal .Select,
+.CallboardGarageModal .Select-input {
+  width: 100%;
+}
+
+.CallboardSwatches {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.CallboardSwatch {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--control-bg);
+  background: var(--cb-note);
+  cursor: pointer;
+  padding: 0;
+
+  &.active {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px var(--body-bg) inset;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+  }
+}
+
+.CallboardFiltersModal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.CallboardFiltersModal .Select,
+.CallboardFiltersModal .Select-input {
+  width: 100%;
+}
+
+// ---------- Phones ----------
+
+@media (max-width: 767px) {
+  .CallboardToolbar-row {
+    flex-wrap: wrap;
+  }
+
+  .CallboardToolbar-search {
+    flex: 1 1 0;
+  }
+
+  .CallboardToolbar-filtersButton {
+    display: inline-flex;
+  }
+
+  .CallboardChips {
+    order: 3;
+    flex: 1 1 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -15px;
+    padding: 2px 15px;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .CallboardToolbar-selects {
+    display: none;
+  }
+
+  html:not(#x-hi) .CallboardNote {
+    transform: none;
+  }
+
+  .CallboardNotes {
+    gap: 16px;
+  }
+
+  .CallboardPostPage-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .CallboardPostPage-details {
+    margin: 4px 2px;
+  }
+
+  .CallboardBox,
+  html:not(#x-hi) .CallboardLinkCard {
+    margin: 0;
+  }
+
+  // Actions first, then the details.
+  .CallboardPostPage-side {
+    order: -1;
+  }
+
+  .CallboardPostPage-main {
+    display: contents;
+  }
+
+  .CallboardPostPage-note {
+    order: -2;
+  }
+
+  html:not(#x-hi) .CallboardPostPage-title {
+    font-size: 21px;
+  }
+
+  .CallboardFormModal-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(#x-hi) .CallboardNote {
+    transform: none;
+    transition: none;
+  }
+}

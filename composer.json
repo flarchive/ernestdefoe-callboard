@@ -1,0 +1,104 @@
+{
+    "name": "ernestdefoe/callboard",
+    "description": "Callboard: a light sticky-note board where members post collaboration calls (looking for collaborators, offering their skills, looking for a specialist, project opportunities), tag the skills, and answer with a private \"I'm interested\".",
+    "keywords": [
+        "flarum",
+        "flarum-extension",
+        "callboard",
+        "collaboration",
+        "projects",
+        "skills",
+        "board",
+        "sticky notes"
+    ],
+    "type": "flarum-extension",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Ernest Defoe",
+            "email": "ernestdefoe@gmail.com"
+        }
+    ],
+    "homepage": "https://github.com/ernestdefoe/callboard",
+    "support": {
+        "issues": "https://github.com/ernestdefoe/callboard/issues",
+        "source": "https://github.com/ernestdefoe/callboard"
+    },
+    "funding": [
+        {
+            "type": "other",
+            "url": "https://buymeacoffee.com/ernestdefoe"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "flarum/core": "^2.0"
+    },
+    "conflict": {
+        "ernestdefoe/garage": "<1.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "ErnestDefoe\\Callboard\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ErnestDefoe\\Callboard\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "flarum-extension": {
+            "title": "Callboard",
+            "category": "feature",
+            "icon": {
+                "name": "fas fa-thumbtack",
+                "backgroundColor": "#d97706",
+                "color": "#fff"
+            },
+            "optional-dependencies": [
+                "flarum/tags",
+                "flarum/messages",
+                "flarum/gdpr",
+                "ernestdefoe/garage",
+                "ernestdefoe/corkboard",
+                "ernestdefoe/dossier"
+            ]
+        }
+    },
+    "require-dev": {
+        "ernestdefoe/dossier": "^1.5",
+        "ernestdefoe/garage": "^1.3",
+        "flarum/gdpr": "^2.0",
+        "flarum/phpstan": "^2.0",
+        "flarum/tags": "^2.0",
+        "flarum/testing": "^2.0"
+    },
+    "suggest": {
+        "flarum/messages": "\"Message them\" opens a private message once a request is accepted",
+        "flarum/tags": "Linked discussions are started in the tag the admin picks",
+        "flarum/gdpr": "Members' posts and requests in their data export, and erased with them",
+        "ernestdefoe/garage": "Turn a post into a Garage team build and invite the people you accepted",
+        "ernestdefoe/corkboard": "Put a post's discussion on a Corkboard board",
+        "ernestdefoe/dossier": "Dossier's skill catalogue is suggested when tagging skills"
+    },
+    "scripts": {
+        "test": [
+            "@test:integration"
+        ],
+        "test:integration": "phpunit -c tests/phpunit.integration.xml",
+        "test:setup": "@php tests/integration/setup.php",
+        "analyse:phpstan": "phpstan analyse"
+    },
+    "scripts-descriptions": {
+        "test": "Runs all tests.",
+        "test:integration": "Runs all integration tests.",
+        "test:setup": "Sets up a database for use with integration tests. Execute this only once.",
+        "analyse:phpstan": "Run static analysis"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "beta",
+    "prefer-stable": true
+}
